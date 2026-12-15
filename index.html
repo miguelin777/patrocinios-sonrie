@@ -133,7 +133,7 @@ h2{font-size:clamp(26px,7vw,36px);font-weight:800}
 footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 
 /* barra de pestañas abajo (como app) */
-.tabs-app{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(23,19,14,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs-app{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(23,19,14,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}
 .tabs-app a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;color:rgba(242,237,227,.55);text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
 .tabs-app a.on{color:var(--crema);background:rgba(242,237,227,.08)}
 .tabs-app svg{width:22px;height:22px}
@@ -175,6 +175,24 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 .nota-f{display:flex;gap:6px}
 .nota-f input{flex:1;min-height:40px;border:1.5px solid var(--azul);border-radius:10px;padding:6px 10px;font-size:16px;outline:none;background:#fff}
 .nota-f .btn{min-height:40px}
+/* ── cómo pedir ── */
+.pasos-pedir{list-style:none;counter-reset:p;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.pasos-pedir li{counter-increment:p;background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px 14px 14px 52px;position:relative;font-size:15px}
+.pasos-pedir li::before{content:counter(p);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-items:center;font:800 14px/1 var(--f-disp)}
+.pasos-pedir b{display:block;font:700 16px/1.25 var(--f-disp);margin-bottom:2px}
+.porque{display:block;margin-top:6px;font-size:13px;color:#1a6f9f;background:#eef6fc;border-radius:8px;padding:5px 9px}
+.ojo-pena{margin-top:10px;background:#fdeef3;border-left:3px solid var(--rosa);border-radius:0 12px 12px 0;padding:10px 12px;font-size:14.5px}
+.h3-pitch{font-size:22px;font-weight:800;margin-top:24px}
+.pitch{margin-top:10px;display:grid;gap:8px}
+.pitch .bloque{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:12px 14px}
+.pitch .bloque p{margin:0;font-size:15px}
+.pitch .bloque h4{margin:0 0 4px;font:700 12px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.pitch .dile{background:var(--noche);color:var(--crema);border-color:transparent}
+.pitch .dile h4{color:rgba(242,237,227,.6)}
+.pitch .dile p{font-size:16px;line-height:1.5}
+.fuentes{margin-top:14px;font-size:13px;color:var(--suave)}
+.fuentes summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.btn.pedir{background:#fff7df;color:#7a5210}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -190,6 +208,7 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
     <div class="leyenda"><span><i style="background:var(--azul-logo)"></i><span id="lEsc">0 escritos</span></span><span><i style="background:var(--wa)"></i><span id="lSi">0 dijeron que sí</span></span><span><i style="background:var(--rosa)"></i><span id="lNo">0 no</span></span></div>
     <p class="ranking" id="ranking" hidden></p>
     <button class="btn-avance" id="pasarAvance" type="button">Copiar el avance para el grupo</button>
+    <button class="btn-avance" id="invitar" type="button" hidden>Copiar invitación para el equipo</button>
   </div>
 </div></header>
 
@@ -216,6 +235,29 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
   <div class="cargador" id="cargador"></div>
 </div></section>
 
+<section id="pedir"><div class="wrap">
+  <h2>Cómo pedir</h2>
+  <p class="sub">En persona y en 30 segundos. Así le dicen que sí más gente, y se van sintiéndose bien de ayudar.</p>
+  <ol class="pasos-pedir">
+    <li><b>Ve en persona, de dos.</b> Con la playera de Sonríe, en hora tranquila. Pregunta por el dueño o el encargado.<span class="porque">En persona te dicen que sí muchísimo más que por mensaje: en un estudio, unas 34 veces más.</span></li>
+    <li><b>Di quiénes son, de aquí.</b> "Somos chavos de Sonríe, de aquí de Cortazar. A lo mejor nos ha visto en Face."<span class="porque">La gente ayuda más a los de su pueblo y a quien ya vio antes.</span></li>
+    <li><b>Cuenta un niño, no números.</b> "El 6 en la mañana hay niños en las comunidades que van a correr a ver su zapatito." Enséñale 10 segundos del video.<span class="porque">Una historia concreta mueve más que "200 niños". Meter cifras la apaga.</span></li>
+    <li><b>Pide algo concreto y chiquito.</b> "¿Nos echa la mano con una bolsa de dulces? Aunque sea poquito, ya es un niño contento."<span class="porque">"Aunque sea poquito" hizo que casi el doble de gente dijera que sí en un estudio clásico.</span></li>
+    <li><b>Dile qué gana.</b> "Lo grabamos, sale en el video y en la página, y le traemos su reconocimiento para el local."<span class="porque">Cuando alguien recibe algo, quiere corresponder. No vas a pedir limosna: le ofreces que su gente vea que ayudó.</span></li>
+    <li><b>Dale la salida.</b> "Y si ahorita no se puede, no pasa nada, de veras."<span class="porque">Sentirse libre de decir que no hace que digan que sí un poco más seguido, y te deja la puerta abierta.</span></li>
+    <li><b>Si lo va a pensar, deja algo fijo.</b> "¿Le parece si pasamos el jueves?" Apúntalo en la nota del negocio.<span class="porque">Un compromiso chiquito y con fecha se cumple más que un "luego le aviso".</span></li>
+  </ol>
+  <div class="ojo-pena"><b>Ni culpa ni lástima.</b> No los regañes ("es que nadie ayuda…"): la culpa directa hace que la gente se cierre. Lo que sí funciona es que sientan un segundo el zapatito vacío y en seguida darles el papel del que lo llena. Que se vayan sintiéndose bien, no apenados.</div>
+  <div class="ojo-pena" style="background:#eaf6ef;border-color:var(--wa)"><b>Después de que ayudan:</b> foto con lo que dieron (si quieren), historia etiquetándolos ese mismo día y su reconocimiento. Así el siguiente negocio se anima solo.</div>
+
+  <h3 class="h3-pitch">Qué decirle a cada uno</h3>
+  <div class="chips" id="tabsPitch" role="group" aria-label="Tipo de negocio" style="margin-top:8px"></div>
+  <div class="pitch" id="pitchGeneral"></div>
+  <details class="fuentes"><summary>De dónde sale esto</summary>
+    <p>En persona: Roghanizad y Bohns (2017), <a href="https://uwaterloo.ca/management-science-engineering/news/face-face-request-34-times-more-successful-email" target="_blank" rel="noopener">resumen</a>. "Aunque sea poquito": Cialdini y Schroeder (1976), <a href="https://escholarship.org/content/qt00q7h8w9/qt00q7h8w9.pdf" target="_blank" rel="noopener">estudio</a>. Un niño y no cifras: Small, Loewenstein y Slovic (2007), <a href="https://www.gsb.stanford.edu/insights/increase-charitable-donations-appeal-heart-not-head" target="_blank" rel="noopener">resumen</a>. "No pasa nada si no": técnica "pero eres libre", <a href="https://open.lnu.se/index.php/metapsychology/article/view/2640" target="_blank" rel="noopener">metaanálisis 2020</a>. La culpa se voltea: <a href="https://news.wsu.edu/press-release/2023/11/07/guilt-not-as-persuasive-if-directly-tied-to-personal-responsibility/" target="_blank" rel="noopener">metaanálisis 2023</a>.</p>
+  </details>
+</div></section>
+
 <section id="mensajes"><div class="wrap">
   <h2>Mensajes listos</h2>
   <p class="sub">El botón de WhatsApp de cada uno ya lleva el suyo. Aquí puedes copiarlos para Facebook o Instagram.</p>
@@ -239,6 +281,15 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 </main>
 
 <footer><div class="wrap">Lista armada el 14 de diciembre de 2026 con Google Maps, páginas oficiales y directorios públicos. Solo datos públicos de negocios y organizaciones. Página para el equipo de Sonríe; no la compartas fuera.</div></footer>
+
+<!-- cómo pedirle a este negocio -->
+<div class="hoja" id="hojaPitch" hidden>
+  <div class="hoja-in" role="dialog" aria-modal="true" aria-labelledby="tPitch">
+    <h3 id="tPitch">Cómo pedirle</h3>
+    <div class="pitch" id="pitchUno"></div>
+    <div class="hoja-acc"><button class="btn alt" id="pCerrar" type="button">Cerrar</button><button class="btn" id="pCopiar" type="button">Copiar lo que le digo</button></div>
+  </div>
+</div>
 
 <!-- entrar con el equipo -->
 <div class="hoja" id="entrar" hidden>
@@ -269,6 +320,7 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
   <a href="#inicio" data-t="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Avance</a>
   <a href="#empieza" data-t="empieza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/></svg>Empieza</a>
   <a href="#lista-sec" data-t="lista-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista</a>
+  <a href="#pedir" data-t="pedir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Cómo pedir</a>
   <a href="#mensajes" data-t="mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Mensajes</a>
 </nav>
 
@@ -279,7 +331,7 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 "use strict";
 const REYES = "sonriemexico.org/reyes";
 const MSG = [
-  { k: "negocio", t: "Negocio chico", x: `Hola, buen día. Somos Sonríe México, chavos de Cortazar que salimos a ayudar a la gente de la calle (a lo mejor nos han visto en Facebook o Instagram).\n\nEstamos juntando juguetes para el Día de Reyes. ¿Nos podrían apoyar con {pide}?\n\nLo que nos den lo grabamos y los mencionamos en el video para que la gente sepa que ustedes ayudaron. Aquí está la colecta: ${REYES}\n\nMuchas gracias 😊` },
+  { k: "negocio", t: "Negocio chico", x: `Hola, buen día. Somos Sonríe México, chavos de Cortazar que salimos a ayudar a la gente de la calle (a lo mejor nos han visto en Facebook o Instagram).\n\nEstamos juntando juguetes para los niños de las comunidades de Cortazar para el 6 de enero. ¿Nos podrían apoyar con {pide}? Aunque sea poquito, ya es un niño contento.\n\nLo que nos den lo grabamos y los mencionamos en el video para que la gente sepa que ustedes ayudaron. Y si ahorita no se puede, no pasa nada. Aquí está la colecta: ${REYES}\n\nMuchas gracias 😊` },
   { k: "patrocinio", t: "Patrocinio", x: `Hola, buen día. Somos Sonríe México, chavos de Cortazar que salimos a ayudar a la gente de la calle y a niños de las comunidades.\n\n¿Les gustaría patrocinar una de nuestras salidas? Con lo que nos apoyen compramos juguetes, pan, café o cobijas, y en el video y en nuestras redes decimos que ustedes la hicieron posible. Más de 36 mil personas nos siguen.\n\nSi les late, mándennos mensaje y les platicamos. ${REYES}\n\nGracias 😊` },
   { k: "medio", t: "Medios", x: `Hola. Somos Sonríe México, chavos voluntarios de Cortazar. Estamos juntando juguetes para el Día de Reyes, hasta el 5 de enero, para los niños de las comunidades de Cortazar.\n\n¿Nos ayudan a compartirlo? Si quieren, con gusto les damos una entrevista. Toda la info: ${REYES}` },
   { k: "aliado", t: "DIF y parroquias", x: `Buen día. Somos Sonríe México, un grupo de jóvenes voluntarios de Cortazar. Estamos juntando juguetes para el Día de Reyes y nos gustaría coordinarnos con ustedes: que nos ayuden a llegar a las familias que más lo necesitan o poner un punto para juntar juguetes.\n\n¿Con quién podemos platicar? La colecta: ${REYES}\n\nMuchas gracias.` },
@@ -289,6 +341,27 @@ const MSG = [
 const PIDE = { "dulces": "dulces para las bolsitas de Reyes", "juguetes": "algunos juguetes o un precio de mayoreo", "piñatas y fiesta": "piñatas o bolsitas para Reyes", "papelería": "bolsitas, o poner una cajita para juntar juguetes en su local", "pan y café": "pan o café para una de nuestras salidas", "súper y abarrotes": "despensa, o poner una caja para juntar juguetes en su tienda", "agua": "agua para repartir", "comida": "comida para una de nuestras salidas", "farmacias": "material de curación o vitaminas para nuestras salidas", "escuelas y gimnasios": "una colecta de juguetes entre sus alumnos o socios" };
 const TIPO = (g) => ["medios"].includes(g) ? "medio" : ["gobierno y apoyos", "iglesias"].includes(g) ? "aliado" : ["empresas grandes", "marcas nacionales", "fundaciones y clubes", "cajas y bancos"].includes(g) ? "empresa" : g === "creadores de contenido" ? "creador" : ["negocios con patrocinio", "cámaras y empresarios"].includes(g) ? "patrocinio" : "negocio";
 const TOP = [["dulceriasdennysucursalcortaz", "Dulces de mayoreo; una sola petición cubre Cortazar, Celaya y Salamanca."], ["dulceriacortazar", "La dulcería más conocida del centro, con 102 opiniones y teléfono."], ["fabricadecajetasydulcescort", "Fábrica local de cajetas y dulces: producto propio para las bolsitas."], ["basicos", "Súper de Cortazar con centro de distribución aquí: despensa o caja de acopio."], ["alianzacajapopularcortazar", "Cooperativa de Cortazar con más de 40 años y área de mercadotecnia."], ["radiocortazaroficial", "Unos 40 mil me gusta: difusión gratis de la colecta."], ["noticiaslajabajiohoy", "Unos 95 mil seguidores en Cortazar."], ["difmunicipaldecortazar", "Aliado para llegar a las familias que más lo necesitan."], ["parroquiadesanjosecortazar", "Aviso en misa y punto para juntar juguetes."], ["cortagassadecv", "Gasolinera local con sitio propio: patrocinio de una salida."], ["cocoacafe", "La cafetería más conocida del centro: café para repartir."], ["alfonsogarciaroblescolegio", "Colecta de juguetes entre alumnos y papás antes del 5 de enero."], ["mazdakokoroplantamazdasalam", "Programa para niños con voluntariado y colectas de juguetes en Salamanca."], ["tocandocorazonesgobiernodegu", "Dinero para 2027 (hasta $100,000) sin ser A.C.; hay que ir preguntando ya."]];
+const PITCH = {
+  negocio: { t: "Negocio chico", llega: "En persona, a media mañana o media tarde, nunca a la hora de más gente. Pregunta por el dueño o el encargado.", dile: "Buenas, ¿usted es el encargado? Somos chavos de Sonríe, de aquí de Cortazar, a lo mejor nos ha visto en Face. Estamos juntando juguetes y dulces para los niños de las comunidades para el 6 de enero. ¿Nos podría ayudar con {pide}? Aunque sea poquito, ya es un niño contento. Lo grabamos y lo mencionamos en el video y en la página. Y si ahorita no se puede, no pasa nada.", gana: "Salir en el video (más de 36 mil personas nos siguen), su nombre en sonriemexico.org/reyes, un reconocimiento para el local y una historia etiquetándolo.", no: "Gracias igual, y pregunta: \"¿Nos deja poner una cajita para juntar juguetes en su mostrador?\". Después de un no, algo más chico se siente fácil.", tip: "Si es juguetería, pídele precio de mayoreo: ustedes compran y él ayuda con el descuento." },
+  patrocinio: { t: "Patrocinio", llega: "Pide hablar con el dueño o con quien ve la publicidad. Lleva el cel con el video y la página abiertos.", dile: "Queremos que la entrega de Reyes en una comunidad lleve el nombre de un negocio de aquí. ¿Les gustaría ser ustedes? Ponen las piñatas, los dulces y las bolsitas de esa comunidad, y en el video sale \"la entrega de esta comunidad, con el apoyo de ustedes\". Si es mucho, aunque sea las piñatas. Y si ahorita no se puede, no pasa nada.", gana: "Su nombre en el video de esa entrega, en la página con su logo y su reconocimiento. Es publicidad que la gente sí ve y comparte.", no: "Ofrécele algo más chico: nada más las piñatas, o una caja para juntar juguetes en su negocio.", tip: "Primero se pide lo grande. Si dice que no, lo chico ya se siente fácil." },
+  escuela: { t: "Escuelas y gyms", llega: "En escuelas, con la dirección o con un maestro que conozcan. En gyms, con el encargado de recepción.", dile: "¿Nos dejarían poner una caja para juntar juguetes? La hacemos competencia entre grupos (o entre socios): el que junte más sale en el video de Sonríe. Nosotros pasamos por ella.", gana: "Un reel con su escuela o su gym y un reconocimiento. Sus alumnos o socios se sienten parte.", no: "Pide que al menos compartan el cartel en sus grupos de papás o de socios.", tip: "En las fotos, nada de caras de niños de frente." },
+  medio: { t: "Medios", llega: "Por inbox o WhatsApp de la página. Mejor un audio cortito que un texto largo.", dile: "Tenemos una historia de aquí: chavos de Cortazar juntando juguetes para los niños de las comunidades para el 6 de enero. Les pasamos el video y fotos listos, o les damos una entrevista cortita.", gana: "Contenido de aquí, ya hecho, que su gente va a compartir. Ellos necesitan historias y ustedes se las dan.", no: "Pide que al menos compartan el post de la colecta.", tip: "Mándales el video ya editado. Entre menos trabajo les des, más fácil lo suben." },
+  aliado: { t: "DIF y parroquias", llega: "En persona, con alguien del equipo mayor de edad. En parroquias, después de misa con el padre o con la secretaría.", dile: "Queremos unir fuerzas: nosotros juntamos y entregamos los juguetes, y ustedes nos ayudan a llegar a las familias que más lo necesitan, con un aviso en misa o con un lugar para juntar juguetes.", gana: "Que la colecta llegue a más niños, y que se les agradezca en público como aliados.", no: "Pide que al menos les digan a qué comunidades conviene ir.", tip: "Nada de política: sin logos de partido ni fotos de campaña." },
+  empresa: { t: "Empresa grande", llega: "Primero con el gerente de la sucursal o de la planta de aquí. El corporativo tarda mucho. Si piden correo, usa el mensaje de \"Empresa grande\".", dile: "¿Nos ayudarían con una colecta entre sus empleados? Nosotros ponemos la caja, pasamos por ella y les mandamos el video de la entrega para que lo compartan con su equipo.", gana: "Una actividad de voluntariado para sus empleados y contenido bonito para sus redes.", no: "Pregunta con quién de su empresa conviene hablar para el próximo año.", tip: "Diles desde el principio que todavía no somos A.C. y que no hay recibo deducible." },
+  creador: { t: "Creadores", llega: "Mensaje directo en TikTok o Instagram, cortito y con el video.", dile: "Hola, somos Sonríe, chavos de Cortazar. ¿Te late venir a la entrega del 6 y grabarla con nosotros? O nomás compartir el video de la colecta.", gana: "Contenido real y bonito para su cuenta, y los etiquetamos en todo.", no: "Gracias igual, y que lo compartan si quieren.", tip: "Escríbanle a los que ya suben cosas de Cortazar o de Celaya." },
+};
+const TIPO_PITCH = (g) => g === "escuelas y gimnasios" ? "escuela" : TIPO(g);
+function pitchHTML(k, e) {
+  const p = PITCH[k];
+  let pide = e ? (PIDE[e.giro] || e.pide || "lo que pueda").replace(/\.$/, "") : "{pide}";
+  if (e && !PIDE[e.giro]) pide = pide.charAt(0).toLowerCase() + pide.slice(1);
+  const dile = p.dile.replace("{pide}", e ? pide : "lo que tengan en su negocio");
+  return `<div class="bloque"><h4>Cómo llegar</h4><p>${esc(p.llega)}</p></div>
+    <div class="bloque dile"><h4>Qué decirle</h4><p>${esc(dile)}</p></div>
+    <div class="bloque"><h4>Qué gana</h4><p>${esc(p.gana)}</p></div>
+    <div class="bloque"><h4>Si dice que no</h4><p>${esc(p.no)}</p></div>
+    <div class="bloque"><h4>Ojo</h4><p>${esc(p.tip)}</p></div>`;
+}
 const NO_LOCAL = /^(empresas grandes|marcas nacionales|fundaciones y clubes|gobierno y apoyos|cómo recibir dinero|medios|creadores de contenido|cámaras y empresarios|figuras públicas)$/;
 const EST = [["", "Pendiente"], ["escrito", "Escrito"], ["si", "Sí"], ["no", "No"]];
 
@@ -331,6 +404,7 @@ function hace(iso) {
 }
 const NOMBRE_EST = { escrito: "Escrito", si: "Dijo que sí", no: "Dijo que no" };
 function marcaConexion(ok) {
+  const inv = $("#invitar"); if (inv) inv.hidden = !EQ;
   const b = $("#conexion");
   b.classList.toggle("on", !!EQ && ok !== false);
   b.classList.toggle("off", !!EQ && ok === false);
@@ -420,7 +494,7 @@ function tarjeta(e) {
     <div class="meta">${esc(e.giro)} · ${esc(lugar(e.municipio))}${e.direccion ? " · " + esc(e.direccion) : ""}${e.tel ? " · " + esc(telBonito(e.tel)) : ""}</div>
     <p class="pide"><b>Pedirles:</b> ${esc(e.pide)}</p>
     ${extra ? `<details><summary>Más datos</summary>${extra}</details>` : ""}
-    <div class="acc">${botones(e)}</div>
+    <div class="acc">${botones(e)}<button class="btn pedir" type="button" data-pitch>Cómo pedirle</button></div>
     <div class="estado" role="group" aria-label="Cómo vamos con ${esc(e.nombre)}">${EST.map(([v, t]) => `<button type="button" data-e="${v}" aria-pressed="${est === v}">${t}</button>`).join("")}</div>
     ${H[e.id] && H[e.id].n ? `<p class="nota-v">${esc(H[e.id].n)}</p>` : ""}
     <div class="por"><span>${H[e.id] && H[e.id].e ? `${NOMBRE_EST[H[e.id].e]}${H[e.id].q ? ` por <b>${esc(H[e.id].q)}</b>` : ""}${H[e.id].t ? " · " + hace(H[e.id].t) : ""}` : ""}</span><button class="btn-nota" type="button" data-nota>${H[e.id] && H[e.id].n ? "Editar nota" : "+ Nota"}</button></div>
@@ -544,7 +618,7 @@ $("#pasarAvance").addEventListener("click", () => {
 });
 
 // pestañas de abajo: marcar la sección visible
-const secs = ["inicio", "empieza", "lista-sec", "mensajes"].map((id) => document.getElementById(id));
+const secs = ["inicio", "empieza", "lista-sec", "pedir", "mensajes"].map((id) => document.getElementById(id));
 const ioTab = new IntersectionObserver(() => {
   let actual = secs[0];
   for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * 0.4) actual = s;
@@ -565,6 +639,41 @@ function puntos() {
   top.addEventListener("scroll", () => requestAnimationFrame(marca), { passive: true });
   marca();
 }
+
+// guion por tipo (sección "Cómo pedir")
+let tabP = "negocio";
+function tabsPitch() {
+  $("#tabsPitch").innerHTML = Object.entries(PITCH).map(([k, p]) => `<button class="chip" type="button" data-p="${k}" aria-pressed="${k === tabP}">${p.t}</button>`).join("");
+  $("#pitchGeneral").innerHTML = pitchHTML(tabP);
+}
+$("#tabsPitch").addEventListener("click", (ev) => { const b = ev.target.closest("[data-p]"); if (b) { tabP = b.dataset.p; tabsPitch(); } });
+tabsPitch();
+// guion de un negocio (hoja)
+const hojaP = $("#hojaPitch");
+let pitchActual = "";
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-pitch]");
+  if (!b) return;
+  const e = D.find((x) => x.id === b.closest("[data-id]").dataset.id);
+  if (!e) return;
+  const k = TIPO_PITCH(e.giro);
+  $("#tPitch").textContent = "Cómo pedirle a " + e.nombre;
+  $("#pitchUno").innerHTML = pitchHTML(k, e);
+  pitchActual = $("#pitchUno .dile p").textContent;
+  hojaP.hidden = false;
+});
+$("#pCerrar").addEventListener("click", () => { hojaP.hidden = true; });
+hojaP.addEventListener("click", (ev) => { if (ev.target === hojaP) hojaP.hidden = true; });
+$("#pCopiar").addEventListener("click", () => copiar(pitchActual, "Copiado. Léelo una vez antes de ir"));
+addEventListener("keydown", (e) => { if (e.key === "Escape") hojaP.hidden = true; });
+
+// invitación para el grupo del equipo (lleva el código en la liga)
+$("#invitar").addEventListener("click", () => {
+  if (!EQ) return;
+  const liga = location.origin + location.pathname + "#c=" + encodeURIComponent(EQ.codigo);
+  const t = `Equipo, ya está el panel para pedir patrocinios de Reyes 🙌\n\n1. Abran esta liga: ${liga}\n2. Pongan su nombre (el código ya va en la liga)\n3. Antes de escribirle a un negocio, vean que nadie lo tenga marcado\n4. Al darle WhatsApp se marca solo como "escrito"; si dicen que sí, márquenlo y pongan una nota\n5. En "Cómo pedir" viene qué decirle a cada uno. Mejor en persona y de dos\n\nNo pasen esta liga fuera del equipo.`;
+  copiar(t, "Invitación copiada. Pégala en el grupo del equipo");
+});
 
 // notas
 document.addEventListener("click", (ev) => {
