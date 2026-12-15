@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A quién pedirle ayuda · Sonríe</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17130e">
+<link rel="icon" href="icono-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Patrocinios">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#faf6ef;--tinta:#17130e;--suave:rgba(23,19,14,.62);--linea:rgba(23,19,14,.12);
+  --azul:#1b8fcf;--azul-logo:#8bc2eb;--rosa:#e85a8b;--verde:#1f9d55;--wa:#25d366;--noche:#0e2a3d;--crema:#f2ede3;
+  --amarillo:#f7c948;
+  --f-disp:"Bricolage Grotesque",system-ui,sans-serif;--f-body:"Instrument Sans",system-ui,sans-serif;
+  --pad:16px;--tab-h:64px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:150px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--f-disp);margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ── cabecera ── */
+header{background:var(--tinta);color:var(--crema);padding:calc(14px + env(safe-area-inset-top)) 0 20px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cab img{height:22px;width:auto}
+.privado{font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:rgba(242,237,227,.6);border:1px solid rgba(242,237,227,.25);border-radius:99px;padding:6px 10px}
+header h1{font-size:clamp(34px,9vw,54px);font-weight:800;margin-top:18px;color:var(--crema)}
+header p{margin:8px 0 0;color:rgba(242,237,227,.72);font-size:15px;max-width:52ch}
+.avance{margin-top:18px;background:rgba(242,237,227,.07);border:1px solid rgba(242,237,227,.14);border-radius:18px;padding:14px}
+.avance-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.avance-top b{font:800 30px/1 var(--f-disp);letter-spacing:-.02em}
+.avance-top span{font-size:13px;color:rgba(242,237,227,.65)}
+.barra{height:8px;border-radius:9px;background:rgba(242,237,227,.12);overflow:hidden;margin:10px 0 12px;display:flex}
+.barra i{display:block;height:100%;transition:width .5s}
+.barra .b-esc{background:var(--azul-logo)}.barra .b-si{background:var(--wa)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:rgba(242,237,227,.75)}
+.leyenda i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.btn-avance{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(242,237,227,.25);background:transparent;color:var(--crema);font-weight:600;font-size:15px;cursor:pointer}
+
+/* ── secciones ── */
+section{padding:28px 0 6px}
+h2{font-size:clamp(26px,7vw,36px);font-weight:800}
+.sub{color:var(--suave);margin:6px 0 14px;font-size:15px}
+
+/* top 14: carrusel con snap */
+.top{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px var(--pad) 12px;margin:0 calc(var(--pad) * -1);scrollbar-width:none}
+.top::-webkit-scrollbar{display:none}
+.top article{scroll-snap-align:start;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.top .num{font:800 34px/1 var(--f-disp);color:var(--azul)}
+.top h3{font-size:19px;font-weight:700}
+.top p{margin:0;font-size:14.5px;color:var(--suave)}
+.top .acc{margin-top:auto}
+@media(min-width:760px){.top{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:2px 0 12px}}
+@media(min-width:1000px){.top{grid-template-columns:repeat(4,1fr)}}
+.puntos{display:flex;justify-content:center;gap:5px}
+.puntos i{width:6px;height:6px;border-radius:50%;background:var(--linea);transition:background .3s,width .3s}
+.puntos i.on{background:var(--tinta);width:16px;border-radius:9px}
+@media(min-width:760px){.puntos{display:none}}
+
+/* filtros pegados arriba */
+.filtros{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:10px 0 8px;border-bottom:1px solid var(--linea)}
+.buscar{display:flex;gap:8px}
+.buscar input{flex:1;min-height:46px;border:1.5px solid var(--linea);border-radius:14px;padding:8px 14px;background:#fff;font-size:16px;outline:none}
+.buscar input:focus{border-color:var(--azul)}
+.btn-filtro{min-height:46px;min-width:46px;border-radius:14px;border:1.5px solid var(--linea);background:#fff;display:inline-grid;place-items:center;cursor:pointer;position:relative}
+.btn-filtro b{position:absolute;top:-5px;right:-5px;background:var(--rosa);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 5px}
+.btn-filtro.on b{display:grid}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:8px calc(var(--pad) * -1) 0;padding:0 var(--pad) 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--linea);background:#fff;border-radius:99px;padding:0 13px;min-height:38px;white-space:nowrap;cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.chip small{font-weight:500;opacity:.6;margin-left:3px}
+.cuenta{font-size:13px;color:var(--suave);margin:12px 0 0}
+
+/* tarjetas */
+.lista{display:grid;gap:10px;margin-top:10px}
+@media(min-width:760px){.lista{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1050px){.lista{grid-template-columns:repeat(3,1fr)}}
+.c{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;position:relative;transition:opacity .3s,border-color .3s}
+.c[data-est=escrito]{border-color:var(--azul-logo)}
+.c[data-est=si]{border-color:var(--wa);background:#f2fbf5}
+.c[data-est=no]{opacity:.55}
+.c-top{display:flex;gap:10px;align-items:flex-start}
+.c h3{font-size:18px;font-weight:700;flex:1}
+.pri{flex:none;font:700 11px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:5px 8px}
+.pri.alta{background:var(--amarillo);color:var(--tinta)}.pri.media{background:#e8f3fb;color:#1a6f9f}.pri.baja{background:#f1eee8;color:var(--suave)}
+.meta{font-size:13px;color:var(--suave)}
+.pide{margin:0;font-size:15px}
+.pide b{font-weight:700}
+.c details{font-size:14px;color:var(--suave)}
+.c summary{cursor:pointer;font-weight:600;color:var(--tinta);font-size:13px;list-style:none;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+.c summary::-webkit-details-marker{display:none}
+.c summary::after{content:"+";font-size:16px;line-height:1}
+.c details[open] summary::after{content:"−"}
+.c details p{margin:4px 0}
+.ojo{background:#fff4e0;border-radius:10px;padding:6px 10px;color:#7a5210}
+.acc{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--tinta);color:var(--papel);font-weight:600;font-size:14.5px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:var(--wa);color:#073b1c;flex:1 1 auto}
+.btn.tel{background:#e8f3fb;color:#11557d}
+.btn.alt{background:#f4f1ea;color:var(--tinta)}
+.btn svg{flex:none}
+.estado{display:grid;grid-template-columns:repeat(4,1fr);background:#f4f1ea;border-radius:12px;padding:3px;gap:2px}
+.estado button{min-height:36px;border:0;background:transparent;border-radius:9px;font-size:13px;font-weight:600;color:var(--suave);cursor:pointer}
+.estado button[aria-pressed=true]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.estado button[data-e=si][aria-pressed=true]{background:var(--wa);color:#073b1c}
+.estado button[data-e=no][aria-pressed=true]{background:#f3d9e2;color:#8c2a4c}
+.vacio{color:var(--suave);padding:30px 0;text-align:center}
+.cargador{height:40px}
+
+/* mensajes */
+.msg{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:16px;margin-top:10px;white-space:pre-wrap;font-size:15px}
+.msg-acc{display:flex;gap:8px;margin-top:10px;align-items:center}
+
+/* reglas */
+.reglas{background:var(--noche);color:var(--crema);margin-top:28px;padding:32px 0 28px}
+.reglas h2{color:var(--crema)}
+.reglas ul{padding-left:18px;margin:14px 0 0;max-width:70ch}
+.reglas li{margin:10px 0;color:rgba(242,237,227,.82);font-size:15px}
+.reglas b{color:#fff}
+footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
+
+/* barra de pestañas abajo (como app) */
+.tabs-app{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(23,19,14,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs-app a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;color:rgba(242,237,227,.55);text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
+.tabs-app a.on{color:var(--crema);background:rgba(242,237,227,.08)}
+.tabs-app svg{width:22px;height:22px}
+
+/* hoja de filtros */
+.hoja{position:fixed;inset:0;z-index:40;background:rgba(14,20,30,.5);display:grid;align-items:end}
+.hoja[hidden]{display:none}
+.hoja-in{background:var(--papel);border-radius:22px 22px 0 0;padding:10px var(--pad) calc(18px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;animation:sube .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes sube{from{transform:translateY(100%)}}
+.hoja-in::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--linea);margin:0 auto 12px}
+.hoja h3{font-size:22px;margin-bottom:6px}
+.grupo{margin:14px 0}
+.grupo p{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--suave);text-transform:uppercase;letter-spacing:.06em}
+.grupo .opciones{display:flex;flex-wrap:wrap;gap:6px}
+.hoja-acc{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:16px}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;z-index:50;background:var(--tinta);color:var(--papel);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:opacity .25s,transform .35s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header id="inicio"><div class="wrap">
+  <div class="cab"><img src="logo.webp" alt="Sonríe" width="97" height="22"><span class="privado">solo el equipo</span></div>
+  <h1>A quién pedirle ayuda</h1>
+  <p>Negocios, empresas, medios y aliados que pueden dar dulces, piñatas, juguetes, comida o difusión. Cada uno trae qué pedirle y el mensaje listo.</p>
+  <div class="avance" aria-live="polite">
+    <div class="avance-top"><b id="nEsc">0</b><span id="txtAv">de 257 ya contactados</span></div>
+    <div class="barra" aria-hidden="true"><i class="b-si" id="bSi" style="width:0"></i><i class="b-esc" id="bEsc" style="width:0"></i></div>
+    <div class="leyenda"><span><i style="background:var(--azul-logo)"></i><span id="lEsc">0 escritos</span></span><span><i style="background:var(--wa)"></i><span id="lSi">0 dijeron que sí</span></span><span><i style="background:var(--rosa)"></i><span id="lNo">0 no</span></span></div>
+    <button class="btn-avance" id="pasarAvance" type="button">Copiar mi avance para el grupo</button>
+  </div>
+</div></header>
+
+<main>
+<section id="empieza"><div class="wrap">
+  <h2>Empieza por estos 14</h2>
+  <p class="sub">Los que más pueden ayudar antes del 5 de enero. Desliza →</p>
+  <div class="top" id="top"></div>
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+</div></section>
+
+<section id="lista-sec"><div class="wrap">
+  <h2>Toda la lista</h2>
+  <div class="filtros" id="filtros">
+    <div class="buscar">
+      <label class="vh" for="q">Buscar</label>
+      <input type="search" id="q" placeholder="Buscar nombre, calle o qué pedir" autocomplete="off" enterkeyhint="search">
+      <button class="btn-filtro" id="abrirFiltros" type="button" aria-label="Filtros"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><b id="nFiltros">0</b></button>
+    </div>
+    <div class="chips" id="giros" role="group" aria-label="Giro"></div>
+  </div>
+  <p class="cuenta" id="cuenta"></p>
+  <div class="lista" id="lista"><p class="vacio">Cargando la lista…</p></div>
+  <div class="cargador" id="cargador"></div>
+</div></section>
+
+<section id="mensajes"><div class="wrap">
+  <h2>Mensajes listos</h2>
+  <p class="sub">El botón de WhatsApp de cada uno ya lleva el suyo. Aquí puedes copiarlos para Facebook o Instagram.</p>
+  <div class="chips" id="tabsMsg" role="group" aria-label="Tipo de mensaje" style="margin-top:0"></div>
+  <div class="msg" id="msg"></div>
+  <div class="msg-acc"><button class="btn" id="copiar" type="button">Copiar mensaje</button></div>
+</div></section>
+
+<section class="reglas" id="reglas"><div class="wrap">
+  <h2>Antes de pedir</h2>
+  <ul>
+    <li><b>No somos A.C. todavía</b>, así que no damos recibos deducibles. Dilo claro: a cambio los mencionamos en el video y en redes.</li>
+    <li><b>Mejor producto que efectivo.</b> Si alguien da dinero, compra con ticket, sube la foto de lo que compraste y avísale a quien donó.</li>
+    <li><b>Nada de política.</b> Con el DIF, la presidencia o regidores, solo como aliados para repartir. Sin logos, fotos de campaña ni nombres de partido en los videos.</li>
+    <li><b>Da las gracias en público</b> a cada uno que ayude: una historia con su nombre y lo que dio. Eso anima al siguiente.</li>
+    <li><b>Muchos números son fijos.</b> Si el WhatsApp no abre, llámales.</li>
+    <li><b>Lo que marcas se guarda en tu cel</b>, no en el de los demás. Para que el equipo sepa, usa "Copiar mi avance" y pégalo en el grupo.</li>
+    <li><b>Revisa antes de escribir.</b> Los datos salen de Google Maps y directorios públicos. Checa que el negocio siga abierto y que el número sea el suyo.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Lista armada el 14 de diciembre de 2026 con Google Maps, páginas oficiales y directorios públicos. Solo datos públicos de negocios y organizaciones. Página para el equipo de Sonríe; no la compartas fuera.</div></footer>
+
+<!-- hoja de filtros -->
+<div class="hoja" id="hoja" hidden>
+  <div class="hoja-in" role="dialog" aria-modal="true" aria-labelledby="tHoja">
+    <h3 id="tHoja">Filtros</h3>
+    <div class="grupo"><p>Prioridad</p><div class="opciones" data-f="pri"><button class="chip" data-v="" aria-pressed="true">Todas</button><button class="chip" data-v="alta" aria-pressed="false">Alta</button><button class="chip" data-v="media" aria-pressed="false">Media</button><button class="chip" data-v="baja" aria-pressed="false">Baja</button></div></div>
+    <div class="grupo"><p>Lugar</p><div class="opciones" data-f="mun"><button class="chip" data-v="" aria-pressed="true">Todos</button><button class="chip" data-v="Cortazar" aria-pressed="false">Cortazar</button><button class="chip" data-v="Celaya" aria-pressed="false">Celaya</button><button class="chip" data-v="otros" aria-pressed="false">Otros</button></div></div>
+    <div class="grupo"><p>Cómo vamos</p><div class="opciones" data-f="est"><button class="chip" data-v="" aria-pressed="true">Todos</button><button class="chip" data-v="pend" aria-pressed="false">Me falta escribirles</button><button class="chip" data-v="escrito" aria-pressed="false">Ya les escribí</button><button class="chip" data-v="si" aria-pressed="false">Dijeron que sí</button><button class="chip" data-v="no" aria-pressed="false">Dijeron que no</button></div></div>
+    <div class="grupo"><p>Contacto</p><div class="opciones" data-f="tel"><button class="chip" data-v="" aria-pressed="true">Todos</button><button class="chip" data-v="tel" aria-pressed="false">Con teléfono</button></div></div>
+    <div class="hoja-acc"><button class="btn alt" id="limpiar" type="button">Limpiar</button><button class="btn" id="verRes" type="button">Ver resultados</button></div>
+  </div>
+</div>
+
+<nav class="tabs-app" aria-label="Secciones">
+  <a href="#inicio" data-t="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Avance</a>
+  <a href="#empieza" data-t="empieza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/></svg>Empieza</a>
+  <a href="#lista-sec" data-t="lista-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista</a>
+  <a href="#mensajes" data-t="mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Mensajes</a>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+"use strict";
+const REYES = "sonriemexico.org/reyes";
+const MSG = [
+  { k: "negocio", t: "Negocio chico", x: `Hola, buen día. Somos Sonríe México, chavos de Cortazar que salimos a ayudar a la gente de la calle (a lo mejor nos han visto en Facebook o Instagram).\n\nEstamos juntando juguetes para el Día de Reyes. ¿Nos podrían apoyar con {pide}?\n\nLo que nos den lo grabamos y los mencionamos en el video para que la gente sepa que ustedes ayudaron. Aquí está la colecta: ${REYES}\n\nMuchas gracias 😊` },
+  { k: "patrocinio", t: "Patrocinio", x: `Hola, buen día. Somos Sonríe México, chavos de Cortazar que salimos a ayudar a la gente de la calle y a niños de las comunidades.\n\n¿Les gustaría patrocinar una de nuestras salidas? Con lo que nos apoyen compramos juguetes, pan, café o cobijas, y en el video y en nuestras redes decimos que ustedes la hicieron posible. Más de 36 mil personas nos siguen.\n\nSi les late, mándennos mensaje y les platicamos. ${REYES}\n\nGracias 😊` },
+  { k: "medio", t: "Medios", x: `Hola. Somos Sonríe México, chavos voluntarios de Cortazar. Estamos juntando juguetes para el Día de Reyes, hasta el 5 de enero, para los niños de las comunidades de Cortazar.\n\n¿Nos ayudan a compartirlo? Si quieren, con gusto les damos una entrevista. Toda la info: ${REYES}` },
+  { k: "aliado", t: "DIF y parroquias", x: `Buen día. Somos Sonríe México, un grupo de jóvenes voluntarios de Cortazar. Estamos juntando juguetes para el Día de Reyes y nos gustaría coordinarnos con ustedes: que nos ayuden a llegar a las familias que más lo necesitan o poner un punto para juntar juguetes.\n\n¿Con quién podemos platicar? La colecta: ${REYES}\n\nMuchas gracias.` },
+  { k: "empresa", t: "Empresa grande", x: `Asunto: Apoyo para colecta de juguetes de Reyes en Cortazar\n\nBuen día. Somos Sonríe México, un grupo de jóvenes voluntarios de Cortazar, Guanajuato. Salimos a ayudar a personas en situación de calle, convivimos con niños de una casa hogar y cada año juntamos juguetes para el Día de Reyes.\n\nQueremos saber si su programa de responsabilidad social puede apoyarnos con producto o con voluntariado. Todavía no somos A.C. (la estamos constituyendo), así que el apoyo se reconocería públicamente en nuestras redes, sin recibo deducible.\n\nNuestra colecta: ${REYES}\nQuedamos atentos. Gracias.` },
+  { k: "creador", t: "Creadores", x: `Hola, somos Sonríe México, chavos de Cortazar que salimos a ayudar a la gente de la calle. Estamos juntando juguetes para Reyes y nos encantaría que nos ayudaras a compartirlo con tu gente. Te mandamos el video y la info: ${REYES}\n\nGracias 😊` },
+];
+const PIDE = { "dulces": "dulces para las bolsitas de Reyes", "juguetes": "algunos juguetes o un precio de mayoreo", "piñatas y fiesta": "piñatas o bolsitas para Reyes", "papelería": "bolsitas, o poner una cajita para juntar juguetes en su local", "pan y café": "pan o café para una de nuestras salidas", "súper y abarrotes": "despensa, o poner una caja para juntar juguetes en su tienda", "agua": "agua para repartir", "comida": "comida para una de nuestras salidas", "farmacias": "material de curación o vitaminas para nuestras salidas", "escuelas y gimnasios": "una colecta de juguetes entre sus alumnos o socios" };
+const TIPO = (g) => ["medios"].includes(g) ? "medio" : ["gobierno y apoyos", "iglesias"].includes(g) ? "aliado" : ["empresas grandes", "marcas nacionales", "fundaciones y clubes", "cajas y bancos"].includes(g) ? "empresa" : g === "creadores de contenido" ? "creador" : ["negocios con patrocinio", "cámaras y empresarios"].includes(g) ? "patrocinio" : "negocio";
+const TOP = [["dulceriasdennysucursalcortaz", "Dulces de mayoreo; una sola petición cubre Cortazar, Celaya y Salamanca."], ["dulceriacortazar", "La dulcería más conocida del centro, con 102 opiniones y teléfono."], ["fabricadecajetasydulcescort", "Fábrica local de cajetas y dulces: producto propio para las bolsitas."], ["basicos", "Súper de Cortazar con centro de distribución aquí: despensa o caja de acopio."], ["alianzacajapopularcortazar", "Cooperativa de Cortazar con más de 40 años y área de mercadotecnia."], ["radiocortazaroficial", "Unos 40 mil me gusta: difusión gratis de la colecta."], ["noticiaslajabajiohoy", "Unos 95 mil seguidores en Cortazar."], ["difmunicipaldecortazar", "Aliado para llegar a las familias que más lo necesitan."], ["parroquiadesanjosecortazar", "Aviso en misa y punto para juntar juguetes."], ["cortagassadecv", "Gasolinera local con sitio propio: patrocinio de una salida."], ["cocoacafe", "La cafetería más conocida del centro: café para repartir."], ["alfonsogarciaroblescolegio", "Colecta de juguetes entre alumnos y papás antes del 5 de enero."], ["mazdakokoroplantamazdasalam", "Programa para niños con voluntariado y colectas de juguetes en Salamanca."], ["tocandocorazonesgobiernodegu", "Dinero para 2027 (hasta $100,000) sin ser A.C.; hay que ir preguntando ya."]];
+const NO_LOCAL = /^(empresas grandes|marcas nacionales|fundaciones y clubes|gobierno y apoyos|cómo recibir dinero|medios|creadores de contenido|cámaras y empresarios|figuras públicas)$/;
+const EST = [["", "Pendiente"], ["escrito", "Escrito"], ["si", "Sí"], ["no", "No"]];
+
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICO_WA = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
+const ICO_TEL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+
+let D = [], giro = "", F = { pri: "", mun: "", est: "", tel: "" }, lim = 30, filtrados = [];
+let H = {};
+try { H = JSON.parse(localStorage.getItem("sonrie-patrocinios-estado") || "{}"); } catch (e) {}
+// migrar las marcas de la versión anterior ("Ya les escribí")
+try {
+  const viejo = JSON.parse(localStorage.getItem("sonrie-pidio") || "{}");
+  for (const k in viejo) if (!H[k]) H[k] = { e: "escrito", f: viejo[k] };
+} catch (e) {}
+const guarda = () => { try { localStorage.setItem("sonrie-patrocinios-estado", JSON.stringify(H)); } catch (e) {} };
+const estado = (id) => (H[id] && H[id].e) || "";
+
+const toast = $("#toast"); let tt;
+const avisar = (t) => { toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2300); };
+
+const texto = (e) => MSG.find((m) => m.k === TIPO(e.giro)).x.replace("{pide}", PIDE[e.giro] || "lo que puedan");
+const telBonito = (t) => t.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3");
+const lugar = (m) => /cortaz/i.test(m) ? "Cortazar" : /^celaya/i.test(m) ? "Celaya" : /nacional|^méxico/i.test(m) ? "Nacional" : /guanajuato/i.test(m) ? "Guanajuato" : m.split(/[,(;]/)[0].trim();
+const maps = (e) => "https://www.google.com/maps/search/" + encodeURIComponent(e.nombre + " " + (e.direccion || "") + " " + (/celaya/i.test(e.municipio) ? "Celaya" : "Cortazar") + " Guanajuato");
+
+function botones(e, chico) {
+  const b = [];
+  if (e.tel) {
+    b.push(`<a class="btn wa" href="https://wa.me/52${esc(e.tel)}?text=${encodeURIComponent(texto(e))}" target="_blank" rel="noopener" data-acc="wa">${ICO_WA}WhatsApp</a>`);
+    b.push(`<a class="btn tel" href="tel:+52${esc(e.tel)}" aria-label="Llamar al ${esc(telBonito(e.tel))}" data-acc="tel">${ICO_TEL}${chico ? "" : "Llamar"}</a>`);
+  }
+  if (!chico) {
+    [[e.fb, "Facebook"], [e.ig, "Instagram"], [e.web, "Sitio"]].filter((x) => x[0]).forEach(([u, n]) => b.push(`<a class="btn alt" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`));
+    if (!NO_LOCAL.test(e.giro)) b.push(`<a class="btn alt" href="${maps(e)}" target="_blank" rel="noopener">Mapa</a>`);
+    if (e.fuente && /^https?:/.test(e.fuente)) b.push(`<a class="btn alt" href="${esc(e.fuente)}" target="_blank" rel="noopener">Fuente</a>`);
+  } else if (!e.tel && e.fb) b.push(`<a class="btn alt" href="${esc(e.fb)}" target="_blank" rel="noopener">Facebook</a>`);
+  return b.join("");
+}
+
+function tarjeta(e) {
+  const est = estado(e.id);
+  const extra = [
+    e.por_que && `<p>${esc(e.por_que)}</p>`,
+    e.como && `<p><b>Cómo pedir:</b> ${esc(e.como)}</p>`,
+    e.fechas && !/^sin fecha/i.test(e.fechas) && `<p><b>Fechas:</b> ${esc(e.fechas)}</p>`,
+    e.contacto && !e.tel && `<p><b>Contacto:</b> ${esc(e.contacto)}</p>`,
+    e.ojo && `<p class="ojo">${esc(e.ojo)}</p>`,
+  ].filter(Boolean).join("");
+  return `<article class="c" data-id="${esc(e.id)}" data-est="${est}">
+    <div class="c-top"><h3>${esc(e.nombre)}</h3><span class="pri ${esc(e.prioridad)}">${esc(e.prioridad)}</span></div>
+    <div class="meta">${esc(e.giro)} · ${esc(lugar(e.municipio))}${e.direccion ? " · " + esc(e.direccion) : ""}${e.tel ? " · " + esc(telBonito(e.tel)) : ""}</div>
+    <p class="pide"><b>Pedirles:</b> ${esc(e.pide)}</p>
+    ${extra ? `<details><summary>Más datos</summary>${extra}</details>` : ""}
+    <div class="acc">${botones(e)}</div>
+    <div class="estado" role="group" aria-label="Cómo vamos con ${esc(e.nombre)}">${EST.map(([v, t]) => `<button type="button" data-e="${v}" aria-pressed="${est === v}">${t}</button>`).join("")}</div>
+  </article>`;
+}
+
+function filtra() {
+  const q = $("#q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return D.filter((e) => {
+    if (giro && e.giro !== giro) return false;
+    if (F.pri && e.prioridad !== F.pri) return false;
+    if (F.mun === "otros" ? /cortaz|celaya/i.test(e.municipio) : F.mun && !new RegExp(F.mun === "Cortazar" ? "cortaz" : "celaya", "i").test(e.municipio)) return false;
+    const st = estado(e.id);
+    if (F.est === "pend" ? st : F.est && st !== F.est) return false;
+    if (F.tel && !e.tel) return false;
+    if (q) {
+      const t = (e.nombre + " " + e.pide + " " + e.direccion + " " + e.giro + " " + e.municipio).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      if (!t.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function pinta(reiniciar = true) {
+  if (reiniciar) lim = 30;
+  filtrados = filtra();
+  const n = Object.values(F).filter(Boolean).length;
+  $("#abrirFiltros").classList.toggle("on", n > 0); $("#nFiltros").textContent = n;
+  $("#cuenta").textContent = `${filtrados.length} de ${D.length}${giro ? " · " + giro : ""}${n ? " · con filtros" : ""}`;
+  $("#lista").innerHTML = filtrados.length ? filtrados.slice(0, lim).map(tarjeta).join("") : '<p class="vacio">No hay nada con esos filtros.</p>';
+}
+function masTarjetas() {
+  if (lim >= filtrados.length) return;
+  const antes = lim; lim += 30;
+  $("#lista").insertAdjacentHTML("beforeend", filtrados.slice(antes, lim).map(tarjeta).join(""));
+}
+new IntersectionObserver(([en]) => { if (en.isIntersecting) masTarjetas(); }, { rootMargin: "600px 0px" }).observe($("#cargador"));
+
+function avance() {
+  const v = Object.values(H).map((x) => x.e);
+  const esc_ = v.filter((x) => x === "escrito").length, si = v.filter((x) => x === "si").length, no = v.filter((x) => x === "no").length;
+  const tot = esc_ + si + no;
+  $("#nEsc").textContent = tot;
+  $("#txtAv").textContent = `de ${D.length || 257} ya contactados`;
+  $("#lEsc").textContent = `${esc_} escritos`; $("#lSi").textContent = `${si} dijeron que sí`; $("#lNo").textContent = `${no} no`;
+  const T = D.length || 257;
+  $("#bSi").style.width = (si / T * 100) + "%"; $("#bEsc").style.width = ((esc_ + no) / T * 100) + "%";
+}
+
+// cambiar estado en una tarjeta
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest(".estado button");
+  if (!b) return;
+  const c = b.closest("[data-id]"), id = c.dataset.id, v = b.dataset.e;
+  if (v) H[id] = { e: v, f: new Date().toLocaleDateString("es-MX") }; else delete H[id];
+  guarda();
+  $$(`[data-id="${CSS.escape(id)}"]`).forEach((card) => {
+    card.dataset.est = v;
+    $$(".estado button", card).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.e === v)));
+  });
+  navigator.vibrate && navigator.vibrate(10);
+  avance();
+});
+// al abrir WhatsApp, ofrecer marcarlo como escrito
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest('[data-acc="wa"]');
+  if (!a) return;
+  const c = a.closest("[data-id]");
+  if (c && !estado(c.dataset.id)) {
+    H[c.dataset.id] = { e: "escrito", f: new Date().toLocaleDateString("es-MX") };
+    guarda();
+    $$(`[data-id="${CSS.escape(c.dataset.id)}"]`).forEach((card) => { card.dataset.est = "escrito"; $$(".estado button", card).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.e === "escrito"))); });
+    avance();
+    setTimeout(() => avisar("Lo marqué como escrito. Si no contestan, cámbialo."), 400);
+  }
+});
+
+// filtros
+$("#q").addEventListener("input", () => pinta());
+$("#giros").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-g]"); if (!b) return;
+  giro = b.dataset.g;
+  $$("#giros .chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.g === giro)));
+  pinta();
+});
+const hoja = $("#hoja");
+$("#abrirFiltros").addEventListener("click", () => { hoja.hidden = false; });
+hoja.addEventListener("click", (ev) => {
+  if (ev.target === hoja) { hoja.hidden = true; return; }
+  const b = ev.target.closest(".opciones .chip"); if (!b) return;
+  const g = b.parentElement.dataset.f;
+  F[g] = b.dataset.v;
+  $$(".chip", b.parentElement).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  pinta();
+});
+$("#limpiar").addEventListener("click", () => {
+  F = { pri: "", mun: "", est: "", tel: "" };
+  $$(".hoja .opciones").forEach((g) => $$(".chip", g).forEach((x, i) => x.setAttribute("aria-pressed", String(i === 0))));
+  pinta();
+});
+$("#verRes").addEventListener("click", () => { hoja.hidden = true; $("#lista-sec").scrollIntoView({ behavior: "smooth" }); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") hoja.hidden = true; });
+
+// mensajes
+let tab = "negocio";
+function tabs() {
+  $("#tabsMsg").innerHTML = MSG.map((m) => `<button class="chip" type="button" data-k="${m.k}" aria-pressed="${m.k === tab}">${m.t}</button>`).join("");
+  $("#msg").textContent = MSG.find((m) => m.k === tab).x.replace("{pide}", "dulces para las bolsitas de Reyes");
+}
+$("#tabsMsg").addEventListener("click", (ev) => { const b = ev.target.closest("[data-k]"); if (b) { tab = b.dataset.k; tabs(); } });
+async function copiar(t, ok) {
+  try { await navigator.clipboard.writeText(t); avisar(ok); }
+  catch (e) { avisar("No se pudo copiar; selecciónalo a mano"); }
+}
+$("#copiar").addEventListener("click", () => copiar($("#msg").textContent, "Mensaje copiado"));
+
+// copiar avance para el grupo del equipo
+$("#pasarAvance").addEventListener("click", () => {
+  const por = (v) => D.filter((e) => estado(e.id) === v).map((e) => "• " + e.nombre);
+  const si = por("si"), escr = por("escrito"), no = por("no");
+  if (!si.length && !escr.length && !no.length) return avisar("Todavía no marcas a nadie");
+  const t = ["Mi avance de patrocinios:", si.length && `\nDijeron que sí (${si.length}):\n${si.join("\n")}`, escr.length && `\nYa les escribí (${escr.length}):\n${escr.join("\n")}`, no.length && `\nDijeron que no (${no.length}):\n${no.join("\n")}`].filter(Boolean).join("\n");
+  copiar(t, "Copiado. Pégalo en el grupo del equipo");
+});
+
+// pestañas de abajo: marcar la sección visible
+const secs = ["inicio", "empieza", "lista-sec", "mensajes"].map((id) => document.getElementById(id));
+const ioTab = new IntersectionObserver(() => {
+  let actual = secs[0];
+  for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * 0.4) actual = s;
+  $$(".tabs-app a").forEach((a) => a.classList.toggle("on", a.dataset.t === actual.id));
+}, { threshold: [0, 0.25, 0.5, 1] });
+secs.forEach((s) => ioTab.observe(s));
+let tk = false;
+addEventListener("scroll", () => { if (tk) return; tk = true; requestAnimationFrame(() => { let actual = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * 0.4) actual = s; $$(".tabs-app a").forEach((a) => a.classList.toggle("on", a.dataset.t === actual.id)); tk = false; }); }, { passive: true });
+
+// puntitos del carrusel de los 14
+function puntos() {
+  const top = $("#top"), cards = $$("article", top);
+  $("#puntos").innerHTML = cards.map(() => "<i></i>").join("");
+  const marca = () => {
+    const i = Math.round(top.scrollLeft / (cards[0] ? cards[0].offsetWidth + 10 : 1));
+    $$("#puntos i").forEach((p, k) => p.classList.toggle("on", k === Math.min(i, cards.length - 1)));
+  };
+  top.addEventListener("scroll", () => requestAnimationFrame(marca), { passive: true });
+  marca();
+}
+
+tabs();
+fetch("data.json?v=1").then((r) => r.json()).then((d) => {
+  D = d;
+  const G = [...new Set(D.map((e) => e.giro))].sort((a, b) => D.filter((e) => e.giro === b).length - D.filter((e) => e.giro === a).length);
+  $("#giros").innerHTML = `<button class="chip" type="button" data-g="" aria-pressed="true">Todo<small>${D.length}</small></button>` + G.map((g) => `<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)}<small>${D.filter((e) => e.giro === g).length}</small></button>`).join("");
+  $("#top").innerHTML = TOP.map(([id, r], i) => {
+    const e = D.find((x) => x.id.startsWith(id.slice(0, 18)));
+    if (!e) return "";
+    return `<article data-id="${esc(e.id)}"><span class="num">${i + 1}</span><h3>${esc(e.nombre)}</h3><p>${esc(r)}</p><div class="acc">${botones(e, true)}</div></article>`;
+  }).join("");
+  puntos();
+  pinta();
+  avance();
+}).catch(() => { $("#lista").innerHTML = '<p class="vacio">No se pudo cargar la lista. Recarga la página.</p>'; });
+})();
+</script>
+</body>
+</html>
