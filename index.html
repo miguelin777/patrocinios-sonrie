@@ -153,20 +153,43 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;z-index:50;background:var(--tinta);color:var(--papel);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:opacity .25s,transform .35s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+/* ── equipo (Supabase) ── */
+.conexion{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border-radius:99px;border:1px solid rgba(242,237,227,.28);background:transparent;color:var(--crema);font:600 12.5px/1 var(--f-body);cursor:pointer}
+.conexion i{width:8px;height:8px;border-radius:50%;background:#9a948a}
+.conexion.on i{background:var(--wa);box-shadow:0 0 0 3px rgba(37,211,102,.25)}
+.conexion.off i{background:var(--amarillo)}
+.ranking{margin:10px 0 0;font-size:13px;color:rgba(242,237,227,.78)}
+.ranking b{color:#fff}
+.campo{display:grid;gap:6px;margin:12px 0}
+.campo span{font-size:13px;font-weight:600;color:var(--suave)}
+.campo input{min-height:48px;border:1.5px solid var(--linea);border-radius:14px;padding:8px 14px;background:#fff;font-size:16px;outline:none}
+.campo input:focus{border-color:var(--azul)}
+.error{color:#b3264f;font-size:14px;font-weight:600;min-height:20px;margin:4px 0 0}
+.lnk-salir[hidden]{display:none}
+.lnk-salir{display:block;margin:14px auto 0;background:none;border:0;color:var(--suave);text-decoration:underline;font-size:14px;cursor:pointer;min-height:36px}
+.por{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--suave);min-height:26px}
+.por b{color:var(--tinta);font-weight:600}
+.btn-nota{background:none;border:0;color:var(--azul);font-weight:600;font-size:13px;cursor:pointer;min-height:32px;padding:0 2px}
+.nota-v{margin:0;font-size:14px;background:#fffbea;border-left:3px solid var(--amarillo);padding:6px 10px;border-radius:0 8px 8px 0}
+.nota-f{display:flex;gap:6px}
+.nota-f input{flex:1;min-height:40px;border:1.5px solid var(--azul);border-radius:10px;padding:6px 10px;font-size:16px;outline:none;background:#fff}
+.nota-f .btn{min-height:40px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
 <header id="inicio"><div class="wrap">
-  <div class="cab"><img src="logo.webp" alt="Sonríe" width="97" height="22"><span class="privado">solo el equipo</span></div>
+  <div class="cab"><img src="logo.webp" alt="Sonríe" width="97" height="22"><button class="conexion" id="conexion" type="button"><i></i><span>Entrar con el equipo</span></button></div>
   <h1>A quién pedirle ayuda</h1>
   <p>Negocios, empresas, medios y aliados que pueden dar dulces, piñatas, juguetes, comida o difusión. Cada uno trae qué pedirle y el mensaje listo.</p>
   <div class="avance" aria-live="polite">
     <div class="avance-top"><b id="nEsc">0</b><span id="txtAv">de 257 ya contactados</span></div>
     <div class="barra" aria-hidden="true"><i class="b-si" id="bSi" style="width:0"></i><i class="b-esc" id="bEsc" style="width:0"></i></div>
     <div class="leyenda"><span><i style="background:var(--azul-logo)"></i><span id="lEsc">0 escritos</span></span><span><i style="background:var(--wa)"></i><span id="lSi">0 dijeron que sí</span></span><span><i style="background:var(--rosa)"></i><span id="lNo">0 no</span></span></div>
-    <button class="btn-avance" id="pasarAvance" type="button">Copiar mi avance para el grupo</button>
+    <p class="ranking" id="ranking" hidden></p>
+    <button class="btn-avance" id="pasarAvance" type="button">Copiar el avance para el grupo</button>
   </div>
 </div></header>
 
@@ -209,13 +232,26 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
     <li><b>Nada de política.</b> Con el DIF, la presidencia o regidores, solo como aliados para repartir. Sin logos, fotos de campaña ni nombres de partido en los videos.</li>
     <li><b>Da las gracias en público</b> a cada uno que ayude: una historia con su nombre y lo que dio. Eso anima al siguiente.</li>
     <li><b>Muchos números son fijos.</b> Si el WhatsApp no abre, llámales.</li>
-    <li><b>Lo que marcas se guarda en tu cel</b>, no en el de los demás. Para que el equipo sepa, usa "Copiar mi avance" y pégalo en el grupo.</li>
+    <li><b>Entra con el código del equipo</b> para que todos vean a quién ya le escribieron y nadie le escriba dos veces al mismo. Si no entras, lo que marcas se queda solo en tu cel.</li>
     <li><b>Revisa antes de escribir.</b> Los datos salen de Google Maps y directorios públicos. Checa que el negocio siga abierto y que el número sea el suyo.</li>
   </ul>
 </div></section>
 </main>
 
 <footer><div class="wrap">Lista armada el 14 de diciembre de 2026 con Google Maps, páginas oficiales y directorios públicos. Solo datos públicos de negocios y organizaciones. Página para el equipo de Sonríe; no la compartas fuera.</div></footer>
+
+<!-- entrar con el equipo -->
+<div class="hoja" id="entrar" hidden>
+  <div class="hoja-in" role="dialog" aria-modal="true" aria-labelledby="tEntrar">
+    <h3 id="tEntrar">Entra con el equipo</h3>
+    <p class="sub" style="margin-top:4px">Así todos ven a quién ya le escribieron y quién. Se pide una sola vez en este cel.</p>
+    <label class="campo"><span>Tu nombre</span><input id="eNombre" maxlength="40" autocomplete="given-name" placeholder="Ej. Ana"></label>
+    <label class="campo"><span>Código del equipo</span><input id="eCodigo" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="te lo pasa Miguel"></label>
+    <p class="error" id="eError" role="alert"></p>
+    <div class="hoja-acc"><button class="btn alt" id="eLuego" type="button">Ahorita no</button><button class="btn" id="eEntrar" type="button">Entrar</button></div>
+    <button class="lnk-salir" id="eSalir" type="button" hidden>Salir de este cel</button>
+  </div>
+</div>
 
 <!-- hoja de filtros -->
 <div class="hoja" id="hoja" hidden>
@@ -273,6 +309,81 @@ try {
 const guarda = () => { try { localStorage.setItem("sonrie-patrocinios-estado", JSON.stringify(H)); } catch (e) {} };
 const estado = (id) => (H[id] && H[id].e) || "";
 
+/* ── equipo: registro compartido en Supabase ── */
+const SB = "https://kgkwpeectmorowadfkgk.supabase.co/rest/v1/rpc/";
+const SBK = "sb_publishable_iev1lT8uIZqKviAnp_-73w_H7rRSd7O";
+let EQ = null;
+try { EQ = JSON.parse(localStorage.getItem("sonrie-equipo") || "null"); } catch (e) {}
+async function rpc(fn, body) {
+  const r = await fetch(SB + fn, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) { const err = new Error((j && j.message) || String(r.status)); err.codigo = !!(j && j.message === "codigo"); throw err; }
+  return j;
+}
+function hace(iso) {
+  if (!iso) return "";
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (s < 90) return "ahorita";
+  if (s < 3600) return `hace ${Math.round(s / 60)} min`;
+  if (s < 86400) return `hace ${Math.round(s / 3600)} h`;
+  const d = Math.round(s / 86400);
+  return d === 1 ? "ayer" : `hace ${d} días`;
+}
+const NOMBRE_EST = { escrito: "Escrito", si: "Dijo que sí", no: "Dijo que no" };
+function marcaConexion(ok) {
+  const b = $("#conexion");
+  b.classList.toggle("on", !!EQ && ok !== false);
+  b.classList.toggle("off", !!EQ && ok === false);
+  $("span", b).textContent = !EQ ? "Entrar con el equipo" : ok === false ? "Sin internet" : EQ.nombre;
+}
+function actualizaTarjeta(id) {
+  const e = D.find((x) => x.id === id);
+  if (!e) return;
+  $$(`.lista [data-id="${CSS.escape(id)}"]`).forEach((c) => { c.outerHTML = tarjeta(e); });
+}
+async function poner(id, cambio) {
+  const antes = H[id] ? { ...H[id] } : null;
+  const cur = H[id] || { e: "", n: "" };
+  const nuevo = { e: cambio.e ?? cur.e ?? "", n: cambio.n ?? cur.n ?? "", q: EQ ? EQ.nombre : "", t: new Date().toISOString() };
+  if (!nuevo.e && !nuevo.n) delete H[id]; else H[id] = nuevo;
+  guarda(); actualizaTarjeta(id); avance();
+  if (!EQ) return true;
+  try {
+    await rpc("sp_poner", { p_codigo: EQ.codigo, p_id: id, p_quien: EQ.nombre, p_estado: cambio.e ?? null, p_nota: cambio.n ?? null });
+    marcaConexion(true);
+    return true;
+  } catch (err) {
+    if (antes) H[id] = antes; else delete H[id];
+    guarda(); actualizaTarjeta(id); avance();
+    if (err.codigo) { salir(); avisar("El código del equipo cambió. Vuelve a entrar."); }
+    else { marcaConexion(false); avisar("No se guardó. Revisa tu internet y vuelve a intentar."); }
+    return false;
+  }
+}
+let cargando = false;
+async function cargarEquipo() {
+  if (!EQ || cargando) return;
+  if (document.querySelector(".nota-f")) return; // no interrumpir a quien escribe una nota
+  cargando = true;
+  try {
+    const filas = await rpc("sp_estados", { p_codigo: EQ.codigo });
+    const nuevo = {};
+    filas.forEach((r) => { nuevo[r.id] = { e: r.estado, n: r.nota, q: r.quien, t: r.actualizado }; });
+    const cambio = JSON.stringify(nuevo) !== JSON.stringify(H);
+    H = nuevo; guarda();
+    if (cambio && D.length) { pinta(false); avance(); }
+    marcaConexion(true);
+  } catch (err) {
+    if (err.codigo) { salir(); avisar("El código del equipo cambió. Vuelve a entrar."); }
+    else marcaConexion(false);
+  } finally { cargando = false; }
+}
+function salir() {
+  EQ = null;
+  try { localStorage.removeItem("sonrie-equipo"); } catch (e) {}
+  marcaConexion();
+}
+
 const toast = $("#toast"); let tt;
 const avisar = (t) => { toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2300); };
 
@@ -311,6 +422,8 @@ function tarjeta(e) {
     ${extra ? `<details><summary>Más datos</summary>${extra}</details>` : ""}
     <div class="acc">${botones(e)}</div>
     <div class="estado" role="group" aria-label="Cómo vamos con ${esc(e.nombre)}">${EST.map(([v, t]) => `<button type="button" data-e="${v}" aria-pressed="${est === v}">${t}</button>`).join("")}</div>
+    ${H[e.id] && H[e.id].n ? `<p class="nota-v">${esc(H[e.id].n)}</p>` : ""}
+    <div class="por"><span>${H[e.id] && H[e.id].e ? `${NOMBRE_EST[H[e.id].e]}${H[e.id].q ? ` por <b>${esc(H[e.id].q)}</b>` : ""}${H[e.id].t ? " · " + hace(H[e.id].t) : ""}` : ""}</span><button class="btn-nota" type="button" data-nota>${H[e.id] && H[e.id].n ? "Editar nota" : "+ Nota"}</button></div>
   </article>`;
 }
 
@@ -355,6 +468,12 @@ function avance() {
   $("#lEsc").textContent = `${esc_} escritos`; $("#lSi").textContent = `${si} dijeron que sí`; $("#lNo").textContent = `${no} no`;
   const T = D.length || 257;
   $("#bSi").style.width = (si / T * 100) + "%"; $("#bEsc").style.width = ((esc_ + no) / T * 100) + "%";
+  const cuenta = {};
+  Object.values(H).forEach((x) => { if (x.e && x.q) cuenta[x.q] = (cuenta[x.q] || 0) + 1; });
+  const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const r = $("#ranking");
+  r.hidden = !EQ || !top.length;
+  r.innerHTML = top.length ? "Quién va ganando: " + top.map(([n, k]) => `<b>${esc(n)}</b> ${k}`).join(" · ") : "";
 }
 
 // cambiar estado en una tarjeta
@@ -362,14 +481,8 @@ document.addEventListener("click", (ev) => {
   const b = ev.target.closest(".estado button");
   if (!b) return;
   const c = b.closest("[data-id]"), id = c.dataset.id, v = b.dataset.e;
-  if (v) H[id] = { e: v, f: new Date().toLocaleDateString("es-MX") }; else delete H[id];
-  guarda();
-  $$(`[data-id="${CSS.escape(id)}"]`).forEach((card) => {
-    card.dataset.est = v;
-    $$(".estado button", card).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.e === v)));
-  });
   navigator.vibrate && navigator.vibrate(10);
-  avance();
+  poner(id, { e: v });
 });
 // al abrir WhatsApp, ofrecer marcarlo como escrito
 document.addEventListener("click", (ev) => {
@@ -377,10 +490,7 @@ document.addEventListener("click", (ev) => {
   if (!a) return;
   const c = a.closest("[data-id]");
   if (c && !estado(c.dataset.id)) {
-    H[c.dataset.id] = { e: "escrito", f: new Date().toLocaleDateString("es-MX") };
-    guarda();
-    $$(`[data-id="${CSS.escape(c.dataset.id)}"]`).forEach((card) => { card.dataset.est = "escrito"; $$(".estado button", card).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.e === "escrito"))); });
-    avance();
+    poner(c.dataset.id, { e: "escrito" });
     setTimeout(() => avisar("Lo marqué como escrito. Si no contestan, cámbialo."), 400);
   }
 });
@@ -426,10 +536,10 @@ $("#copiar").addEventListener("click", () => copiar($("#msg").textContent, "Mens
 
 // copiar avance para el grupo del equipo
 $("#pasarAvance").addEventListener("click", () => {
-  const por = (v) => D.filter((e) => estado(e.id) === v).map((e) => "• " + e.nombre);
+  const por = (v) => D.filter((e) => estado(e.id) === v).map((e) => "• " + e.nombre + (H[e.id].q ? ` (${H[e.id].q})` : "") + (H[e.id].n ? ` — ${H[e.id].n}` : ""));
   const si = por("si"), escr = por("escrito"), no = por("no");
   if (!si.length && !escr.length && !no.length) return avisar("Todavía no marcas a nadie");
-  const t = ["Mi avance de patrocinios:", si.length && `\nDijeron que sí (${si.length}):\n${si.join("\n")}`, escr.length && `\nYa les escribí (${escr.length}):\n${escr.join("\n")}`, no.length && `\nDijeron que no (${no.length}):\n${no.join("\n")}`].filter(Boolean).join("\n");
+  const t = [EQ ? "Avance de patrocinios del equipo:" : "Mi avance de patrocinios:", si.length && `\nDijeron que sí (${si.length}):\n${si.join("\n")}`, escr.length && `\nYa les escribí (${escr.length}):\n${escr.join("\n")}`, no.length && `\nDijeron que no (${no.length}):\n${no.join("\n")}`].filter(Boolean).join("\n");
   copiar(t, "Copiado. Pégalo en el grupo del equipo");
 });
 
@@ -456,6 +566,73 @@ function puntos() {
   marca();
 }
 
+// notas
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-nota]");
+  if (!b) return;
+  const c = b.closest("[data-id]"), id = c.dataset.id;
+  if ($(".nota-f", c)) return;
+  const f = document.createElement("form");
+  f.className = "nota-f";
+  f.innerHTML = `<input maxlength="280" placeholder="Ej. dijo que pasemos el viernes" aria-label="Nota"><button class="btn" type="submit">Guardar</button>`;
+  $("input", f).value = (H[id] && H[id].n) || "";
+  b.closest(".por").before(f);
+  $("input", f).focus();
+  f.addEventListener("submit", async (e2) => {
+    e2.preventDefault();
+    const v = $("input", f).value.trim();
+    f.remove();
+    if (await poner(id, { n: v })) avisar(v ? "Nota guardada" : "Nota borrada");
+  });
+});
+
+// entrar con el equipo
+const hojaE = $("#entrar");
+function abrirEntrar() {
+  $("#eNombre").value = EQ ? EQ.nombre : (localStorage.getItem("sonrie-nombre") || "");
+  if (!$("#eCodigo").value) $("#eCodigo").value = EQ ? EQ.codigo : "";
+  $("#eError").textContent = "";
+  $("#eSalir").hidden = !EQ;
+  hojaE.hidden = false;
+}
+$("#conexion").addEventListener("click", abrirEntrar);
+$("#eLuego").addEventListener("click", () => { hojaE.hidden = true; try { sessionStorage.setItem("sonrie-luego", "1"); } catch (e) {} });
+$("#eSalir").addEventListener("click", () => { salir(); hojaE.hidden = true; avance(); avisar("Saliste. Lo que marques se queda solo en este cel."); });
+hojaE.addEventListener("click", (ev) => { if (ev.target === hojaE) hojaE.hidden = true; });
+$("#eEntrar").addEventListener("click", async () => {
+  const nombre = $("#eNombre").value.trim().replace(/\s+/g, " ").slice(0, 40);
+  const codigo = $("#eCodigo").value.trim().toLowerCase();
+  if (!nombre) return ($("#eError").textContent = "Pon tu nombre para que el equipo sepa quién escribió.");
+  if (!codigo) return ($("#eError").textContent = "Falta el código del equipo.");
+  const b = $("#eEntrar"); b.disabled = true; b.textContent = "Entrando…";
+  try {
+    const ok = await rpc("sp_entrar", { p_codigo: codigo });
+    if (!ok) { $("#eError").textContent = "Ese código no es. Pídeselo a Miguel."; return; }
+    const local = { ...H };
+    EQ = { codigo, nombre };
+    try { localStorage.setItem("sonrie-equipo", JSON.stringify(EQ)); localStorage.setItem("sonrie-nombre", nombre); } catch (e) {}
+    hojaE.hidden = true;
+    await cargarEquipo();
+    // subir lo que este cel tenía marcado y el equipo todavía no
+    const faltan = Object.entries(local).filter(([id, x]) => x.e && !H[id]);
+    for (const [id, x] of faltan) await poner(id, { e: x.e, n: x.n || "" });
+    avisar(`Listo, ${nombre}. Ya ves lo de todo el equipo.`);
+  } catch (e) {
+    $("#eError").textContent = "No hay conexión. Intenta otra vez.";
+  } finally { b.disabled = false; b.textContent = "Entrar"; }
+});
+// código en la liga (#c=...) para pasarla al grupo del equipo
+(() => {
+  const m = location.hash.match(/[#&]c=([^&]+)/);
+  if (!m) return;
+  $("#eCodigo").value = decodeURIComponent(m[1]);
+  history.replaceState(null, "", location.pathname + location.search);
+})();
+setInterval(() => { if (!document.hidden) cargarEquipo(); }, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) cargarEquipo(); });
+addEventListener("focus", cargarEquipo);
+marcaConexion();
+
 tabs();
 fetch("data.json?v=1").then((r) => r.json()).then((d) => {
   D = d;
@@ -469,6 +646,12 @@ fetch("data.json?v=1").then((r) => r.json()).then((d) => {
   puntos();
   pinta();
   avance();
+  if (EQ) cargarEquipo();
+  else {
+    let luego = false;
+    try { luego = sessionStorage.getItem("sonrie-luego") === "1"; } catch (e) {}
+    if (!luego) setTimeout(abrirEntrar, 600);
+  }
 }).catch(() => { $("#lista").innerHTML = '<p class="vacio">No se pudo cargar la lista. Recarga la página.</p>'; });
 })();
 </script>
