@@ -193,6 +193,45 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 .fuentes{margin-top:14px;font-size:13px;color:var(--suave)}
 .fuentes summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
 .btn.pedir{background:#fff7df;color:#7a5210}
+/* ── versión ligera ── */
+.avance-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.avance-btns .btn-avance{margin-top:0;font-size:14px}
+.avance-btns .btn-avance[hidden]{display:none}
+.avance-btns:has(#invitar[hidden]){grid-template-columns:1fr}
+.c-abrir{display:grid;gap:4px;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.c-abrir .c-top{display:flex;gap:10px;align-items:flex-start}
+.c-nom{flex:1;font:700 17px/1.2 var(--f-disp);letter-spacing:-.01em}
+.c .pide{font-size:14.5px;color:var(--suave);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c .meta{font-size:12.5px}
+.c .acc .btn.ver{flex:none}
+.por-mini{margin:0;font-size:12.5px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.por-mini b{color:var(--tinta)}
+.nota-mini{color:#7a5210}
+.det{display:flex;flex-direction:column;gap:10px}
+.det h3{font-size:22px;flex:1}
+.det .c-top{display:flex;gap:10px;align-items:flex-start}
+.det .meta{margin:0}
+.det .pide{margin:0;font-size:15px}
+.det-mas{border-top:1px solid var(--linea);padding-top:6px}
+.det-mas summary,.pitch-mas summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;list-style:none}
+.det-mas summary::after,.pitch-mas summary::after{content:"+";margin-left:auto;font-size:18px}
+.det-mas[open] summary::after,.pitch-mas[open] summary::after{content:"−"}
+.det-mas summary::-webkit-details-marker,.pitch-mas summary::-webkit-details-marker{display:none}
+.det-mas p{margin:6px 0;font-size:14px;color:var(--suave)}
+.pitch-mas{margin-top:4px}
+.pitch-mas .bloque{margin-top:8px}
+.cerrar-det{width:100%;margin-top:14px}
+.det .pitch .dile p{color:rgba(242,237,227,.94);font-size:15px}
+.det .pitch .bloque:not(.dile) p{color:var(--suave)}
+.pasos-pedir .porque{display:none}
+.pasos-pedir.-porque .porque{display:block}
+.ver-porque{margin-top:10px;background:none;border:0;color:var(--azul);font-weight:700;font-size:15px;cursor:pointer;min-height:40px;padding:0}
+.reglas-d summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px}
+.reglas-d summary::-webkit-details-marker{display:none}
+.reglas-t{font:800 clamp(26px,7vw,36px)/1.05 var(--f-disp);letter-spacing:-.02em;color:var(--crema)}
+.reglas-s{font-size:13px;color:rgba(242,237,227,.6)}
+.reglas-d summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--crema)}
+.reglas-d[open] summary::after{content:"−"}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -201,14 +240,12 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 <header id="inicio"><div class="wrap">
   <div class="cab"><img src="logo.webp" alt="Sonríe" width="97" height="22"><button class="conexion" id="conexion" type="button"><i></i><span>Entrar con el equipo</span></button></div>
   <h1>A quién pedirle ayuda</h1>
-  <p>Negocios, empresas, medios y aliados que pueden dar dulces, piñatas, juguetes, comida o difusión. Cada uno trae qué pedirle y el mensaje listo.</p>
   <div class="avance" aria-live="polite">
     <div class="avance-top"><b id="nEsc">0</b><span id="txtAv">de 257 ya contactados</span></div>
     <div class="barra" aria-hidden="true"><i class="b-si" id="bSi" style="width:0"></i><i class="b-esc" id="bEsc" style="width:0"></i></div>
     <div class="leyenda"><span><i style="background:var(--azul-logo)"></i><span id="lEsc">0 escritos</span></span><span><i style="background:var(--wa)"></i><span id="lSi">0 dijeron que sí</span></span><span><i style="background:var(--rosa)"></i><span id="lNo">0 no</span></span></div>
     <p class="ranking" id="ranking" hidden></p>
-    <button class="btn-avance" id="pasarAvance" type="button">Copiar el avance para el grupo</button>
-    <button class="btn-avance" id="invitar" type="button" hidden>Copiar invitación para el equipo</button>
+    <div class="avance-btns"><button class="btn-avance" id="pasarAvance" type="button">Copiar avance</button><button class="btn-avance" id="invitar" type="button" hidden>Copiar invitación</button></div>
   </div>
 </div></header>
 
@@ -238,7 +275,7 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 <section id="pedir"><div class="wrap">
   <h2>Cómo pedir</h2>
   <p class="sub">En persona y en 30 segundos. Así le dicen que sí más gente, y se van sintiéndose bien de ayudar.</p>
-  <ol class="pasos-pedir">
+  <ol class="pasos-pedir" id="pasosPedir">
     <li><b>Ve en persona, de dos.</b> Con la playera de Sonríe, en hora tranquila. Pregunta por el dueño o el encargado.<span class="porque">En persona te dicen que sí muchísimo más que por mensaje: en un estudio, unas 34 veces más.</span></li>
     <li><b>Di quiénes son, de aquí.</b> "Somos chavos de Sonríe, de aquí de Cortazar. A lo mejor nos ha visto en Face."<span class="porque">La gente ayuda más a los de su pueblo y a quien ya vio antes.</span></li>
     <li><b>Cuenta un niño, no números.</b> "El 6 en la mañana hay niños en las comunidades que van a correr a ver su zapatito." Enséñale 10 segundos del video.<span class="porque">Una historia concreta mueve más que "200 niños". Meter cifras la apaga.</span></li>
@@ -247,8 +284,11 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
     <li><b>Dale la salida.</b> "Y si ahorita no se puede, no pasa nada, de veras."<span class="porque">Sentirse libre de decir que no hace que digan que sí un poco más seguido, y te deja la puerta abierta.</span></li>
     <li><b>Si lo va a pensar, deja algo fijo.</b> "¿Le parece si pasamos el jueves?" Apúntalo en la nota del negocio.<span class="porque">Un compromiso chiquito y con fecha se cumple más que un "luego le aviso".</span></li>
   </ol>
+  <button class="ver-porque" id="verPorque" type="button" aria-expanded="false">¿Por qué funciona? Ver</button>
+  <details class="pitch-mas" style="margin-top:12px"><summary>Ni culpa ni lástima, y qué hacer después</summary>
   <div class="ojo-pena"><b>Ni culpa ni lástima.</b> No los regañes ("es que nadie ayuda…"): la culpa directa hace que la gente se cierre. Lo que sí funciona es que sientan un segundo el zapatito vacío y en seguida darles el papel del que lo llena. Que se vayan sintiéndose bien, no apenados.</div>
   <div class="ojo-pena" style="background:#eaf6ef;border-color:var(--wa)"><b>Después de que ayudan:</b> foto con lo que dieron (si quieren), historia etiquetándolos ese mismo día y su reconocimiento. Así el siguiente negocio se anima solo.</div>
+  </details>
 
   <h3 class="h3-pitch">Qué decirle a cada uno</h3>
   <div class="chips" id="tabsPitch" role="group" aria-label="Tipo de negocio" style="margin-top:8px"></div>
@@ -267,7 +307,7 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
 </div></section>
 
 <section class="reglas" id="reglas"><div class="wrap">
-  <h2>Antes de pedir</h2>
+  <details class="reglas-d"><summary><span class="reglas-t">Antes de pedir</span><span class="reglas-s">léelo una vez</span></summary>
   <ul>
     <li><b>No somos A.C. todavía</b>, así que no damos recibos deducibles. Dilo claro: a cambio los mencionamos en el video y en redes.</li>
     <li><b>Mejor producto que efectivo.</b> Si alguien da dinero, compra con ticket, sube la foto de lo que compraste y avísale a quien donó.</li>
@@ -277,10 +317,19 @@ footer{color:var(--suave);font-size:12.5px;padding:18px 0 24px}
     <li><b>Entra con el código del equipo</b> para que todos vean a quién ya le escribieron y nadie le escriba dos veces al mismo. Si no entras, lo que marcas se queda solo en tu cel.</li>
     <li><b>Revisa antes de escribir.</b> Los datos salen de Google Maps y directorios públicos. Checa que el negocio siga abierto y que el número sea el suyo.</li>
   </ul>
+  </details>
 </div></section>
 </main>
 
 <footer><div class="wrap">Lista armada el 14 de diciembre de 2026 con Google Maps, páginas oficiales y directorios públicos. Solo datos públicos de negocios y organizaciones. Página para el equipo de Sonríe; no la compartas fuera.</div></footer>
+
+<!-- todo lo de un negocio -->
+<div class="hoja" id="hojaDet" hidden>
+  <div class="hoja-in" role="dialog" aria-modal="true" aria-label="Datos del negocio">
+    <div id="detUno"></div>
+    <button class="btn alt cerrar-det" id="dCerrar" type="button">Cerrar</button>
+  </div>
+</div>
 
 <!-- cómo pedirle a este negocio -->
 <div class="hoja" id="hojaPitch" hidden>
@@ -356,11 +405,13 @@ function pitchHTML(k, e) {
   let pide = e ? (PIDE[e.giro] || e.pide || "lo que pueda").replace(/\.$/, "") : "{pide}";
   if (e && !PIDE[e.giro]) pide = pide.charAt(0).toLowerCase() + pide.slice(1);
   const dile = p.dile.replace("{pide}", e ? pide : "lo que tengan en su negocio");
-  return `<div class="bloque"><h4>Cómo llegar</h4><p>${esc(p.llega)}</p></div>
-    <div class="bloque dile"><h4>Qué decirle</h4><p>${esc(dile)}</p></div>
-    <div class="bloque"><h4>Qué gana</h4><p>${esc(p.gana)}</p></div>
-    <div class="bloque"><h4>Si dice que no</h4><p>${esc(p.no)}</p></div>
-    <div class="bloque"><h4>Ojo</h4><p>${esc(p.tip)}</p></div>`;
+  return `<div class="bloque dile"><h4>Qué decirle</h4><p>${esc(dile)}</p></div>
+    <details class="pitch-mas"><summary>Cómo llegar, qué gana y si dice que no</summary>
+      <div class="bloque"><h4>Cómo llegar</h4><p>${esc(p.llega)}</p></div>
+      <div class="bloque"><h4>Qué gana</h4><p>${esc(p.gana)}</p></div>
+      <div class="bloque"><h4>Si dice que no</h4><p>${esc(p.no)}</p></div>
+      <div class="bloque"><h4>Ojo</h4><p>${esc(p.tip)}</p></div>
+    </details>`;
 }
 const NO_LOCAL = /^(empresas grandes|marcas nacionales|fundaciones y clubes|gobierno y apoyos|cómo recibir dinero|medios|creadores de contenido|cámaras y empresarios|figuras públicas)$/;
 const EST = [["", "Pendiente"], ["escrito", "Escrito"], ["si", "Sí"], ["no", "No"]];
@@ -414,6 +465,8 @@ function actualizaTarjeta(id) {
   const e = D.find((x) => x.id === id);
   if (!e) return;
   $$(`.lista [data-id="${CSS.escape(id)}"]`).forEach((c) => { c.outerHTML = tarjeta(e); });
+  const d = $("#detUno .det");
+  if (d && d.dataset.id === id && !$(".nota-f", d)) d.outerHTML = detalleHTML(e);
 }
 async function poner(id, cambio) {
   const antes = H[id] ? { ...H[id] } : null;
@@ -480,8 +533,36 @@ function botones(e, chico) {
   return b.join("");
 }
 
-function tarjeta(e) {
+function porLinea(e) {
+  const r = H[e.id];
+  if (!r || (!r.e && !r.n)) return "";
+  const quien = r.e ? `${NOMBRE_EST[r.e]}${r.q ? ` por <b>${esc(r.q)}</b>` : ""}${r.t ? " · " + hace(r.t) : ""}` : "";
+  return `<p class="por-mini">${quien}${r.n ? `${quien ? " · " : ""}<span class="nota-mini">${esc(r.n)}</span>` : ""}</p>`;
+}
+function estadoHTML(e) {
   const est = estado(e.id);
+  return `<div class="estado" role="group" aria-label="Cómo vamos con ${esc(e.nombre)}">${EST.map(([v, t]) => `<button type="button" data-e="${v}" aria-pressed="${est === v}">${t}</button>`).join("")}</div>`;
+}
+// tarjeta: solo lo necesario (nombre, qué pedir, WhatsApp y estado)
+function tarjeta(e) {
+  const principal = e.tel
+    ? `<a class="btn wa" href="https://wa.me/52${esc(e.tel)}?text=${encodeURIComponent(texto(e))}" target="_blank" rel="noopener" data-acc="wa">${ICO_WA}WhatsApp</a>`
+    : e.fb ? `<a class="btn alt" href="${esc(e.fb)}" target="_blank" rel="noopener">Facebook</a>`
+    : e.ig ? `<a class="btn alt" href="${esc(e.ig)}" target="_blank" rel="noopener">Instagram</a>` : "";
+  return `<article class="c" data-id="${esc(e.id)}" data-est="${estado(e.id)}">
+    <button class="c-abrir" type="button" data-detalle aria-label="Ver todo de ${esc(e.nombre)}">
+      <span class="c-top"><span class="c-nom">${esc(e.nombre)}</span><span class="pri ${esc(e.prioridad)}">${esc(e.prioridad)}</span></span>
+      <span class="pide">${esc(e.pide)}</span>
+      <span class="meta">${esc(e.giro)} · ${esc(lugar(e.municipio))}</span>
+    </button>
+    <div class="acc">${principal}<button class="btn alt ver" type="button" data-detalle>Ver todo</button></div>
+    ${estadoHTML(e)}
+    ${porLinea(e)}
+  </article>`;
+}
+// hoja con todo lo de un negocio
+function detalleHTML(e) {
+  const r = H[e.id];
   const extra = [
     e.por_que && `<p>${esc(e.por_que)}</p>`,
     e.como && `<p><b>Cómo pedir:</b> ${esc(e.como)}</p>`,
@@ -489,16 +570,17 @@ function tarjeta(e) {
     e.contacto && !e.tel && `<p><b>Contacto:</b> ${esc(e.contacto)}</p>`,
     e.ojo && `<p class="ojo">${esc(e.ojo)}</p>`,
   ].filter(Boolean).join("");
-  return `<article class="c" data-id="${esc(e.id)}" data-est="${est}">
+  return `<div class="det" data-id="${esc(e.id)}">
     <div class="c-top"><h3>${esc(e.nombre)}</h3><span class="pri ${esc(e.prioridad)}">${esc(e.prioridad)}</span></div>
-    <div class="meta">${esc(e.giro)} · ${esc(lugar(e.municipio))}${e.direccion ? " · " + esc(e.direccion) : ""}${e.tel ? " · " + esc(telBonito(e.tel)) : ""}</div>
+    <p class="meta">${esc(e.giro)} · ${esc(lugar(e.municipio))}${e.direccion ? " · " + esc(e.direccion) : ""}${e.tel ? " · " + esc(telBonito(e.tel)) : ""}</p>
     <p class="pide"><b>Pedirles:</b> ${esc(e.pide)}</p>
-    ${extra ? `<details><summary>Más datos</summary>${extra}</details>` : ""}
-    <div class="acc">${botones(e)}<button class="btn pedir" type="button" data-pitch>Cómo pedirle</button></div>
-    <div class="estado" role="group" aria-label="Cómo vamos con ${esc(e.nombre)}">${EST.map(([v, t]) => `<button type="button" data-e="${v}" aria-pressed="${est === v}">${t}</button>`).join("")}</div>
-    ${H[e.id] && H[e.id].n ? `<p class="nota-v">${esc(H[e.id].n)}</p>` : ""}
-    <div class="por"><span>${H[e.id] && H[e.id].e ? `${NOMBRE_EST[H[e.id].e]}${H[e.id].q ? ` por <b>${esc(H[e.id].q)}</b>` : ""}${H[e.id].t ? " · " + hace(H[e.id].t) : ""}` : ""}</span><button class="btn-nota" type="button" data-nota>${H[e.id] && H[e.id].n ? "Editar nota" : "+ Nota"}</button></div>
-  </article>`;
+    <div class="acc">${botones(e)}</div>
+    ${estadoHTML(e)}
+    ${r && r.n ? `<p class="nota-v">${esc(r.n)}</p>` : ""}
+    <div class="por"><span>${r && r.e ? `${NOMBRE_EST[r.e]}${r.q ? ` por <b>${esc(r.q)}</b>` : ""}${r.t ? " · " + hace(r.t) : ""}` : ""}</span><button class="btn-nota" type="button" data-nota>${r && r.n ? "Editar nota" : "+ Nota"}</button></div>
+    <details class="det-mas"><summary>Qué decirle</summary><div class="pitch">${pitchHTML(TIPO_PITCH(e.giro), e)}</div></details>
+    ${extra ? `<details class="det-mas"><summary>Más datos</summary>${extra}</details>` : ""}
+  </div>`;
 }
 
 function filtra() {
@@ -640,6 +722,12 @@ function puntos() {
   marca();
 }
 
+$("#verPorque").addEventListener("click", (ev) => {
+  const on = $("#pasosPedir").classList.toggle("-porque");
+  ev.currentTarget.setAttribute("aria-expanded", String(on));
+  ev.currentTarget.textContent = on ? "Ocultar el porqué" : "¿Por qué funciona? Ver";
+});
+
 // guion por tipo (sección "Cómo pedir")
 let tabP = "negocio";
 function tabsPitch() {
@@ -674,6 +762,20 @@ $("#invitar").addEventListener("click", () => {
   const t = `Equipo, ya está el panel para pedir patrocinios de Reyes 🙌\n\n1. Abran esta liga: ${liga}\n2. Pongan su nombre (el código ya va en la liga)\n3. Antes de escribirle a un negocio, vean que nadie lo tenga marcado\n4. Al darle WhatsApp se marca solo como "escrito"; si dicen que sí, márquenlo y pongan una nota\n5. En "Cómo pedir" viene qué decirle a cada uno. Mejor en persona y de dos\n\nNo pasen esta liga fuera del equipo.`;
   copiar(t, "Invitación copiada. Pégala en el grupo del equipo");
 });
+
+// abrir la hoja con todo de un negocio
+const hojaD = $("#hojaDet");
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-detalle]");
+  if (!b) return;
+  const e = D.find((x) => x.id === b.closest("[data-id]").dataset.id);
+  if (!e) return;
+  $("#detUno").innerHTML = detalleHTML(e);
+  hojaD.hidden = false;
+});
+$("#dCerrar").addEventListener("click", () => { hojaD.hidden = true; });
+hojaD.addEventListener("click", (ev) => { if (ev.target === hojaD) hojaD.hidden = true; });
+addEventListener("keydown", (e) => { if (e.key === "Escape") hojaD.hidden = true; });
 
 // notas
 document.addEventListener("click", (ev) => {
